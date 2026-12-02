@@ -92,14 +92,18 @@ npm run check      # data checks + typecheck + lint
 npm run build      # static export to ./out
 ```
 
-## Deployment (Cloudflare Pages)
+## Deployment
 
 The site is a fully static export — no server code, API routes or environment secrets.
 
-- **Git integration:** set the build command to `npm run build` and the output directory to `out`.
+- **Vercel:** works with the Git integration as is; pushes to `master` publish to production. Builds there use the
+  project’s production domain for link previews.
+- **Cloudflare Pages (Git integration):** set the build command to `npm run build` and the output directory to `out`.
   If the project was previously set up with `@cloudflare/next-on-pages`, update these two settings.
-- **CLI:** `npm run deploy` builds and runs `wrangler pages deploy out --project-name=sg-political-compass`.
-- Optional: set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain.sg`) at build time so link previews use absolute URLs.
+- **Cloudflare Pages (CLI):** `npm run deploy` builds and runs
+  `wrangler pages deploy out --project-name=sg-political-compass`.
+- Optional: set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain.sg`) at build time to use a custom domain in link
+  previews.
 
 The same `out/` folder works on any static host.
 
