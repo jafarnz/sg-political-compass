@@ -1,61 +1,67 @@
-import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader/standard.css';
+import './globals.css';
+import { SiteHeader } from '@/components/site/SiteHeader';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "Singapore Political Compass 2025 | GE2025 Quiz",
-  description: "Discover where you stand on Singapore's political spectrum based on real 2025 party manifestos. Compare your views with PAP, Workers' Party, PSP, and SDP on economic and social issues.",
-  keywords: ["Singapore politics", "GE2025", "political compass", "PAP", "Workers Party", "SDP", "PSP", "election quiz", "Singapore election 2025"],
-  authors: [{ name: "SG Political Compass" }],
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} — where do you stand?`,
+    template: `%s · ${SITE.name}`,
+  },
+  description: SITE.description,
+  keywords: ['Singapore politics', 'political compass', 'PAP', "Workers' Party", 'PSP', 'SDP', 'GE2025', 'policy quiz'],
   openGraph: {
-    title: "Singapore Political Compass 2025",
-    description: "Find out which Singapore political party aligns with your views based on real 2025 manifesto positions.",
-    type: "website",
-    locale: "en_SG",
-    siteName: "SG Political Compass",
+    title: `${SITE.name} — where do you stand?`,
+    description: SITE.description,
+    type: 'website',
+    locale: 'en_SG',
+    siteName: SITE.name,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Singapore Political Compass 2025",
-    description: "Find out which Singapore political party aligns with your views.",
-  },
-  robots: {
-    index: true,
-    follow: true,
+    card: 'summary_large_image',
+    title: `${SITE.name} — where do you stand?`,
+    description: SITE.description,
+    images: ['/og.png'],
   },
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
+  width: 'device-width',
   initialScale: 1,
-  themeColor: "#0f172a",
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f5f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f1012' },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/** Applies a saved light/dark choice before first paint, so there is no flash. */
+const themeScript = `(function(){try{var t=localStorage.getItem('sgpc.theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en-SG" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body
-        className={`${spaceGrotesk.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className="min-h-dvh bg-page text-ink antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:shadow-card"
+        >
+          Skip to content
+        </a>
+        <div className="flex min-h-dvh flex-col">
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );

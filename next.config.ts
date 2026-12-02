@@ -1,34 +1,16 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
+/**
+ * Fully static site: every page is pre-rendered at build time and results are
+ * computed in the browser, so there is no server, API or database. `next build`
+ * writes the site to `out/`, which can be deployed to Cloudflare Pages (see
+ * README) or any static host.
+ */
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'upload.wikimedia.org',
-        pathname: '/wikipedia/commons/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'upload.wikimedia.org',
-        pathname: '/wikipedia/en/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'www.pikpng.com',
-        pathname: '/pngl/**',
-      },
-    ],
-    // Use unoptimized images for Cloudflare Workers (no image optimization runtime)
-    unoptimized: process.env.CLOUDFLARE === 'true',
-  },
-  
-  // Cloudflare Pages/Workers compatibility
-  ...(process.env.CLOUDFLARE === 'true' && {
-    experimental: {
-      // Required for Cloudflare Workers
-    },
-  }),
+  output: 'export',
+  images: { unoptimized: true },
+  poweredByHeader: false,
+  reactStrictMode: true,
 };
 
 export default nextConfig;

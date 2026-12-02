@@ -1,10 +1,5 @@
-# Cloudflare Pages configuration for SG Political Compass
+# Cloudflare Pages configuration for SG Political Compass.
+# The site is a fully static export: `npm run build` writes it to ./out
 name = "sg-political-compass"
 compatibility_date = "2024-01-01"
-compatibility_flags = ["nodejs_compat"]
-
-# Pages output directory
-pages_build_output_dir = ".vercel/output/static"
-
-[vars]
-ENVIRONMENT = "production"
+pages_build_output_dir = "out"
